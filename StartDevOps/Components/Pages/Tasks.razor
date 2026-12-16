@@ -9,7 +9,7 @@
 <div class="page-tasks">
     <div class="tasks-header">
         <h1><i class="fas fa-tasks"></i> Задачи</h1>
-        <p>Выберите задачу, выполните её в виртуальной машине и нажмите «Проверить»</p>
+        <p>Выберите задачу, выполните её в виртуальной машине справа и нажмите «Проверить»</p>
     </div>
 
     @if (_loading)
@@ -47,60 +47,67 @@
     }
     else
     {
-        <div class="task-detail">
-            <button class="btn btn-secondary btn-sm" @onclick="BackToList">
-                <i class="fas fa-arrow-left"></i> К списку задач
-            </button>
+        <button class="btn btn-secondary btn-sm back-btn" @onclick="BackToList">
+            <i class="fas fa-arrow-left"></i> К списку задач
+        </button>
 
-            <div class="task-detail-card">
-                <h2><i class="fas fa-clipboard-check"></i> @_selectedTask.Title</h2>
-                <div class="task-description">@_selectedTask.Description</div>
+        @* Два столбца: слева условия задачи и результаты проверки, справа — ВМ *@
+        <div class="task-workspace">
+            <div class="task-detail">
+                <div class="task-detail-card">
+                    <h2><i class="fas fa-clipboard-check"></i> @_selectedTask.Title</h2>
+                    <div class="task-description">@_selectedTask.Description</div>
 
-                <div class="task-actions">
-                    <button class="btn btn-primary" @onclick="RunChecks" disabled="@(_isChecking || !VmService.IsRunning)">
-                        <i class="fas fa-play-circle"></i>
-                        @(_isChecking ? "Проверка..." : "Проверить")
-                    </button>
-                    @if (!VmService.IsRunning)
-                    {
-                        <a class="btn btn-success" href="/practice">
-                            <i class="fas fa-power-off"></i> Запустить ВМ
-                        </a>
-                        <span class="vm-hint"><i class="fas fa-info-circle"></i> Для проверки необходимо запустить виртуальную машину на странице «Практика»</span>
-                    }
+                    <div class="task-actions">
+                        <button class="btn btn-primary" @onclick="RunChecks" disabled="@(_isChecking || !VmService.IsRunning)">
+                            <i class="fas fa-play-circle"></i>
+                            @(_isChecking ? "Проверка..." : "Проверить")
+                        </button>
+                        @if (!VmService.IsRunning)
+                        {
+                            <span class="vm-hint"><i class="fas fa-info-circle"></i> Сначала запустите виртуальную машину справа</span>
+                        }
+                    </div>
                 </div>
+
+                @if (_results.Count > 0)
+                {
+                    var passed = _results.Count(r => r.Passed);
+                    <div class="check-summary @(passed == _results.Count ? "success" : "fail")">
+                        <i class="fas @(passed == _results.Count ? "fa-check-circle" : "fa-exclamation-circle")"></i>
+                        @if (passed == _results.Count)
+                        {
+                            <span>Отлично! Все проверки пройдены (@passed/@_results.Count) 🎉</span>
+                        }
+                        else
+                        {
+                            <span>Пройдено проверок: @passed из @_results.Count. Попробуйте ещё раз!</span>
+                        }
+                    </div>
+
+                    <div class="check-results">
+                        @for (int i = 0; i < _results.Count; i++)
+                        {
+                            var r = _results[i];
+                            <div class="check-item @(r.Passed ? "passed" : "failed")">
+                                <div class="check-item-head">
+                                    <i class="fas @(r.Passed ? "fa-check-circle" : "fa-times-circle")"></i>
+                                    <span class="check-title">Проверка @(i + 1): @(r.Passed ? "пройдена" : "не пройдена")</span>
+                                </div>
+                                <pre class="check-script">$ @r.Script</pre>
+                                <pre class="check-output">@r.Output</pre>
+                            </div>
+                        }
+                    </div>
+                }
             </div>
 
-            @if (_results.Count > 0)
-            {
-                var passed = _results.Count(r => r.Passed);
-                <div class="check-summary @(passed == _results.Count ? "success" : "fail")">
-                    <i class="fas @(passed == _results.Count ? "fa-check-circle" : "fa-exclamation-circle")"></i>
-                    @if (passed == _results.Count)
-                    {
-                        <span>Отлично! Все проверки пройдены (@passed/@_results.Count) 🎉</span>
-                    }
-                    else
-                    {
-                        <span>Пройдено проверок: @passed из @_results.Count. Попробуйте ещё раз!</span>
-                    }
+            <div class="task-vm">
+                <div class="task-vm-title">
+                    <i class="fas fa-laptop-code"></i> Виртуальная машина
                 </div>
-
-                <div class="check-results">
-                    @for (int i = 0; i < _results.Count; i++)
-                    {
-                        var r = _results[i];
-                        <div class="check-item @(r.Passed ? "passed" : "failed")">
-                            <div class="check-item-head">
-                                <i class="fas @(r.Passed ? "fa-check-circle" : "fa-times-circle")"></i>
-                                <span class="check-title">Проверка @(i + 1): @(r.Passed ? "пройдена" : "не пройдена")</span>
-                            </div>
-                            <pre class="check-script">$ @r.Script</pre>
-                            <pre class="check-output">@r.Output</pre>
-                        </div>
-                    }
-                </div>
-            }
+                <VmTerminal Compact="true" OutputElementId="@($"terminal-output-{_selectedTask.Id}")" />
+            </div>
         </div>
     }
 </div>
