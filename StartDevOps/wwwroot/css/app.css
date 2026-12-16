@@ -882,3 +882,348 @@ body {
         height: 300px;
     }
 }
+
+/* ===== Задачи (Tasks page) ===== */
+.page-tasks, .page-admin {
+    max-width: 1000px;
+}
+
+.tasks-header, .admin-header {
+    margin-bottom: 1.5rem;
+}
+
+.tasks-loading, .tasks-empty {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 3rem;
+    text-align: center;
+    color: #9aa0c0;
+}
+
+.tasks-empty i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.task-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    border-color: #6c5ce7;
+}
+
+.task-card-icon {
+    font-size: 1.5rem;
+    color: #6c5ce7;
+}
+
+.task-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-card-info h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+    color: #fff;
+}
+
+.task-card-info p {
+    margin: 0;
+    color: #9aa0c0;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.task-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #6b7194;
+}
+
+.badge {
+    background: rgba(108, 92, 231, 0.18);
+    color: #a79bff;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.task-detail-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+}
+
+.task-detail-card h2 {
+    margin-top: 0;
+    color: #fff;
+}
+
+.task-description {
+    white-space: pre-wrap;
+    color: #cfd3ea;
+    line-height: 1.6;
+    margin: 1rem 0;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.vm-hint {
+    color: #9aa0c0;
+    font-size: 0.85rem;
+}
+
+.check-summary {
+    margin-top: 1rem;
+    padding: 0.9rem 1.2rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.check-summary.success {
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+}
+
+.check-summary.fail {
+    background: rgba(231, 76, 60, 0.15);
+    color: #ff7b72;
+}
+
+.check-results {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.check-item {
+    background: var(--bg-card);
+    border-left: 4px solid #6b7194;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+}
+
+.check-item.passed { border-left-color: #2ecc71; }
+.check-item.failed { border-left-color: #e74c3c; }
+
+.check-item-head i.fa-check-circle { color: #2ecc71; }
+.check-item-head i.fa-times-circle { color: #e74c3c; }
+
+.check-title {
+    margin-left: 0.5rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.check-script, .check-output {
+    background: #12122a;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    margin: 0.6rem 0 0;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: #8be9fd;
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-x: auto;
+}
+
+.check-output { color: #cfd3ea; }
+
+/* ===== Администратор (Admin page) ===== */
+.admin-toolbar {
+    margin-bottom: 1rem;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.admin-table th, .admin-table td {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.9rem;
+}
+
+.admin-table th {
+    background: rgba(255, 255, 255, 0.04);
+    color: #9aa0c0;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+}
+
+.cell-title { color: #fff; font-weight: 600; }
+.cell-desc { color: #9aa0c0; }
+
+.cell-actions {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.task-editor {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.field {
+    display: block;
+    margin-bottom: 1.1rem;
+}
+
+.field > span {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #fff;
+}
+
+.field input[type="text"],
+.field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: #12122a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #e6e8f7;
+    padding: 0.6rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.field textarea {
+    resize: vertical;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: #6c5ce7;
+}
+
+.field-hint {
+    color: #9aa0c0;
+    font-size: 0.8rem;
+    margin: 0.25rem 0 0.75rem;
+}
+
+.script-row {
+    position: relative;
+    margin-bottom: 0.75rem;
+}
+
+.script-label {
+    font-size: 0.75rem;
+    color: #9aa0c0;
+    margin-bottom: 0.25rem;
+}
+
+.script-input {
+    width: calc(100% - 3rem);
+    box-sizing: border-box;
+    background: #12122a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #8be9fd;
+    padding: 0.6rem 0.8rem;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.85rem;
+    resize: vertical;
+}
+
+.script-remove {
+    position: absolute;
+    top: 1.5rem;
+    right: 0;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.admin-error {
+    background: rgba(231, 76, 60, 0.15);
+    color: #ff7b72;
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 420px;
+    width: 90%;
+}
+
+.modal h3 { margin-top: 0; color: #f39c12; }
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e6e8f7;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
