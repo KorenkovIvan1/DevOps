@@ -10,6 +10,7 @@ public class AppDbContext : DbContext
     public DbSet<UserProfile> UserProfiles { get; set; }
     public DbSet<VmSession> VmSessions { get; set; }
     public DbSet<TerminalCommand> TerminalCommands { get; set; }
+    public DbSet<PracticeTask> Tasks { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -29,6 +30,12 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<TerminalCommand>(entity =>
         {
             entity.HasKey(e => e.Id);
+        });
+
+        modelBuilder.Entity<PracticeTask>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Title).HasMaxLength(200);
         });
     }
 }
